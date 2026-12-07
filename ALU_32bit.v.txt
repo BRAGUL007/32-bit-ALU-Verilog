@@ -1,0 +1,38 @@
+module ALU_32bit(
+    input [31:0] A,
+    input [31:0] B,
+    input [2:0] ALU_Sel,
+    output reg [31:0] ALU_Result,
+    output reg CarryOut,
+    output Zero
+);
+
+always @(*) begin
+    CarryOut = 0;
+
+    case(ALU_Sel)
+
+        3'b000: {CarryOut, ALU_Result} = A + B;
+
+        3'b001: ALU_Result = A - B;
+
+        3'b010: ALU_Result = A & B;
+
+        3'b011: ALU_Result = A | B;
+
+        3'b100: ALU_Result = A ^ B;
+
+        3'b101: ALU_Result = ~A;
+
+        3'b110: ALU_Result = A << 1;
+
+        3'b111: ALU_Result = A >> 1;
+
+        default: ALU_Result = 0;
+
+    endcase
+end
+
+assign Zero = (ALU_Result == 0);
+
+endmodule
